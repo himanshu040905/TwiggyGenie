@@ -208,7 +208,7 @@ The frontend and backend are deployed **separately on Render** as Docker web ser
 | **Live Backend API** | https://twiggy-genie-api-o8uy.onrender.com |
 | **Backend Health Check** | https://twiggy-genie-api-o8uy.onrender.com/health |
 | **Remote MCP Endpoint** | https://twiggy-genie-api-o8uy.onrender.com/mcp |
-| **Frontend** | `<DEPLOYED_FRONTEND_URL>` *(replace with live Render frontend URL once confirmed)* |
+| **Frontend** |https://twiggy-genie-frontend-06bz.onrender.com/log|
 
 ### Render Container Configuration
 
