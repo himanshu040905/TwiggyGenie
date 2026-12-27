@@ -1,0 +1,36 @@
+# Root build context ignores (keeps backend Docker images clean and secret-free)
+.git
+.vscode
+.idea
+.DS_Store
+
+# Never copy secrets or local databases into Docker build context
+.env
+.env.*
+*.save
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Python caches & virtualenvs
+backend/.venv
+backend/venv
+backend/.pytest_cache
+backend/.mypy_cache
+backend/.ruff_cache
+backend/evaluation
+**/__pycache__
+**/*.py[cod]
+
+# Frontend artifacts (backend Dockerfile builds from repo root)
+frontend/node_modules
+frontend/.next
+frontend/out
+frontend/.git
+frontend/*.tsbuildinfo
+
+# Docs / raw CSV duplicates (JSON datasets are copied explicitly)
+*.csv

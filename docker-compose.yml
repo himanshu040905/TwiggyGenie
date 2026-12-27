@@ -18,8 +18,8 @@ services:
 
   backend:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: backend/Dockerfile
     restart: unless-stopped
     depends_on:
       db:
@@ -45,9 +45,6 @@ services:
       DATA_DIR: /data
       RESTAURANTS_FILE: restaurants.json
       DISHES_FILE: dishes.json
-    volumes:
-      - ./restaurants.json:/data/restaurants.json:ro
-      - ./dishes.json:/data/dishes.json:ro
     ports:
       - "8000:8000"
     healthcheck:
