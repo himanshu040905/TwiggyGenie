@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #f7f4ed;
+  --bg-surface: #ffffff;
+  --bg-muted: #f1ede4;
+  --border-subtle: #e7e1d5;
+  --border-strong: #d4cbb9;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+
+  /* Editorial food-brand accents inspired by reference palette */
+  --ink: #18181b;
+  --ink-hover: #27272a;
+  --brand: #3358d4;
+  --brand-hover: #2847b3;
+  --brand-soft: #eef2ff;
+  --brand-soft-border: #c7d2fe;
+
+  --sun: #ffca3a;
+  --sun-hover: #f4be28;
+  --sun-soft: #fff8de;
+  --sun-border: #f5d87e;
+  --sun-ink: #272009;
+
+  --safe-bg: #ecfdf3;
+  --safe-border: #bbf7d0;
+  --safe-text: #166534;
+
+  --amber-bg: #fff8e6;
+  --amber-border: #f4cf6a;
+  --amber-text: #854d0e;
+
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-text: #991b1b;
+}
+
+@theme inline {
+  --color-background: var(--bg-cream);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-primary);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+/* Crisp playful editorial shadows */
+.soft-card {
+  box-shadow:
+    0 1px 2px rgba(24, 24, 27, 0.04),
+    0 8px 24px -12px rgba(24, 24, 27, 0.07);
+}
+
+/* Accessible deferred validation feedback after interaction */
+.field-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #b91c1c;
+  background-color: #fef2f2;
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) ~ .field-error {
+  display: flex;
+}
+
+.field-error {
+  display: none;
+}
+
+/* Native dialog drawer backdrop and reset */
+.genie-drawer {
+  inset: 0;
+  width: 100dvw;
+  height: 100svh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.genie-drawer::backdrop {
+  background: rgba(24, 24, 27, 0.36);
+  backdrop-filter: blur(3px);
+}
+
+/* Visually hidden utility for screen-reader live regions */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle refined scrollbars */
+.genie-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.genie-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.genie-scroll::-webkit-scrollbar-thumb {
+  background: #d8d1c2;
+  border-radius: 9999px;
+}
+
+.genie-scroll::-webkit-scrollbar-thumb:hover {
+  background: #b9b09d;
+}
